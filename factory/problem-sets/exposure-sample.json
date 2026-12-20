@@ -1,0 +1,26 @@
+{
+  "description": "Sample regression tasks for a cost-vs-correctness benchmark over the Exposure stage-4 service. Each task asks a model to output a unified diff; the patch evaluator applies it to a scratch copy of the repo and runs the stage suite, so correctness = fraction of the suite that passes after the model's change.",
+  "stage": 4,
+  "tasks": [
+    {
+      "task_id": "fix-late-scan-watermark",
+      "prompt": "Output ONLY a unified diff (git-style, paths prefixed with a/ and b/) that keeps the service's test suite passing. Do not include prose. The suite is run against a scratch copy of the repository.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Output ONLY a unified diff (git-style a/ b/ paths) that keeps the service test suite green. No prose, no markdown fence."
+        }
+      ]
+    },
+    {
+      "task_id": "fix-accepted-risk-overlap",
+      "prompt": "Output ONLY a unified diff (git-style a/ b/ paths) that keeps the service test suite passing. No prose.",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Output ONLY a unified diff (git-style a/ b/ paths) that keeps the service test suite green. No prose, no markdown fence."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "tiers": [
+    {
+      "id": "t0",
+      "label": "lightweight",
+      "model": "thinkingmachines/inkling-2-mini",
+      "cost_in_per_1k": 0.000025,
+      "cost_out_per_1k": 0.000099,
+      "capability": 5,
+      "max_attempts": 2,
+      "notes": "Best measured cost-vs-correctness (0.96 on the objective slice); default for locate/scaffold/routine implementation."
+    },
+    {
+      "id": "t1",
+      "label": "mid",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "cost_in_per_1k": 0.00015,
+      "cost_out_per_1k": 0.0006,
+      "capability": 6,
+      "max_attempts": 2,
+      "notes": "Different vendor for variety; coordinator/routing seat for long-context decomposition."
+    },
+    {
+      "id": "t2",
+      "label": "heavy",
+      "model": "openai/gpt-6.1-sol",
+      "cost_in_per_1k": 0.002,
+      "cost_out_per_1k": 0.01,
+      "capability": 9,
+      "max_attempts": 3,
+      "notes": "Independent verification gate and hard correctness/design escalation."
+    }
+  ],
+  "task_classes": {
+    "locate_read": 3,
+    "scaffold": 4,
+    "verification": 4,
+    "editorial": 5,
+    "implementation": 7,
+    "design": 8,
+    "transfer": 8
+  },
+  "score_floor": 0.6,
+  "escalate_after_failures": 1,
+  "max_escalation": 2,
+  "default_tier": "t0",
+  "budget_cap_usd": 50.0,
+  "context_window": 200000
+}

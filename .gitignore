@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+*.pyc
+starfield-buildathon-2026/
+.cache/
+band-work/
+runs/
+.factory/
