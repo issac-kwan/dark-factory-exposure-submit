@@ -23,12 +23,12 @@
     {
       "id": "t2",
       "label": "heavy",
-      "model": "openai/gpt-6.1-sol",
+      "model": "openai/gpt-oss-120b",
       "cost_in_per_1k": 0.002,
       "cost_out_per_1k": 0.01,
       "capability": 9,
       "max_attempts": 3,
-      "notes": "Independent verification gate and hard correctness/design escalation."
+      "notes": "Independent reviewer gate. Scored 21/25 on the correctness slice at a fraction of gpt-6.1-sol cost."
     }
   ],
   "task_classes": {

@@ -1,5 +1,5 @@
 Harness: OpenCode
-Model: openai/gpt-6.1-sol
+Model: openai/gpt-oss-120b
 Effort: high
 Provider: OpenRouter
 
