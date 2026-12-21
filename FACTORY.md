@@ -1,80 +1,53 @@
-> Current status: Stage 1 is implemented and passes the official isolated harness (8/8) and supplementary checks. See [Stage 1 result](STAGE-1-RESULT.md). Authentic room export is still missing; this was supervised development. Earlier preparation status below is historical.
+# FACTORY.md — how this factory was run
 
-# Factory design and setup status
+## Seats
 
-## Status
+| Seat | Harness | Model | Provider | Effort |
+|---|---|---|---|---|
+| Factory Coordinator | OpenCode | `qwen/qwen3-coder-30b-a3b-instruct` | OpenRouter | not set (model offers no effort levels; ran at its default) |
+| Factory Implementer | OpenCode | `thinkingmachines/inkling-2-mini` | OpenRouter | high |
+| Factory Reviewer | OpenCode | `openai/gpt-oss-120b` | OpenRouter | high |
 
-Prepared 16 December 2026. This documents a proposed factory, not a completed run.
-Three distinct factory seats are configured through BAND's official CLI. See
-`setup/BAND-SETUP.md` for their handles and runtime configuration, and `mandates/`
-for their copied owner instructions. All three participated in the practice room's
-readiness exchange. The unscored toy stage-1 rehearsal subsequently received an
-independent ACCEPT after 8/8 official checks passed in isolated mode, with additional
-default/override-port and offline-container verification. This was supervised practice
-with individual command approvals, not a scored autonomous run. No Exposure service
-or scored delivery is claimed. Update this document from actual scored evidence
-before submission.
+Each seat has a mandate in `mandates/` naming its harness, model and effort. The mandates describe what a seat owns, how it hands off and when it rejects. They name no track endpoints or fields.
 
-## Proposed ownership
+The coordinator's Band profile text still describes an earlier model (`openai/gpt-6.1-sol`). The seat actually ran `qwen3-coder`, which matches its mandate. The profile was not edited during the run, so the mismatch remains in Band.
 
-- Coordinator: decomposes requirements, distributes substantive tasks, sends complete
-  handoffs to actual teammate handles, and reports evidence and blockers.
-- Implementer: builds assigned service components, runs development checks and hands
-  off full committed revisions with reproduction steps.
-- Reviewer: independently audits all supplied requirements, owns verification work,
-  runs checks and returns a reasoned acceptance or rejection.
+## Design choices
 
-Three distinct Band Desktop identities are required. Additional builders are useful
-only if they own real work. Choose and verify the final roster during practice.
+- **Cheap models for the seats.** The implementer and reviewer models were chosen from a small correctness check on four objective functions. `inkling-2-mini` scored 24 of 25 at the lowest input price. The reviewer was first set to `gpt-6.1-sol` and then moved to `gpt-oss-120b`, which scored the same (21 of 25) at a fraction of the price. The check is small and only covers those four functions.
+- **Sequential stages.** The dispatch asks the coordinator to build one stage at a time, starting from the previous stage's code, and to keep earlier stages unchanged.
+- **Independent review.** The reviewer checks the implementer's output against the spec, not against the implementer's plan.
+- **Gates.** A stage was accepted only when the room showed a reviewer ACCEPT. Repository commits were made by the seats, and the reviewer checked the committed revision.
 
-## Reproduction procedure
+## What worked
 
-1. Obtain the official kickoff package. Preparation used revision
-   `4c874963df9ac43f06327dd9367e254a2c697dd1`.
-2. Install Python 3.12+, Git, Docker with a running daemon, and Band Desktop. Create
-   a virtual environment, install `harness/requirements.txt`, and install Playwright
-   Chromium as described in the official participant guide.
-3. Authenticate BAND and supported coding runtimes using credentials outside this
-   checkout. Configure at least three distinct seats. Each seat must have access to
-   the absolute result path, Git, Docker and browser checks without mid-run prompts.
-4. Rehearse on the unscored toy track in a separate room and checkout. Verify direct
-   reciprocal mentions, independent review, commits, isolated checks and session export.
-5. Finalize generic mandates, named after actual seats, with exact Harness and Model
-   lines and Effort where applicable. Include all effective standing instructions.
-6. Start the scored run in a fresh room and checkout with no service implementation
-   or practice memory. Dispatch the current requirements and output paths. Delegated
-   messages include complete requirements rather than pointers to room messages.
-7. Build stages in order; only open each stage's materials when it starts. Each
-   completed folder is frozen before subsequent requirements become available.
-8. Retain attributable commits and failed checks. Independently verify each full
-   revision. Run final checks in isolated mode, one harness run at a time.
-9. Download the full actual room session from BAND. Inspect for private values, handle
-   any exposed credentials under the official guide, and commit the export. Generate
-   actual usage with the harness; document unsupported runtime usage separately.
-10. Validate a fresh clone with offline eligibility checks, isolated cumulative runs,
-    and each RUN.md. Complete this report, presentation and factory video using actual
-    observations, then submit through the announced event channel.
+- Stage 1 was built by the band in the room and passes the shipped isolated gate.
+- Stage 2 was built by the band in the same room, with a reviewer ACCEPT recorded on commit `a84a11e`.
+- Seats handed work to each other by @-mention, and the reviewer rejected earlier Stage 1 work (missing Dockerfile and report) and the band repaired it.
 
-## Design rationale and failure recovery
+## What failed
 
-Separate coordination, construction and review makes independent rejection possible.
-The reviewer contributes verification artifacts as well as inspecting implementation,
-so the workload is distributed. Full-context handoffs reduce lost requirements; full
-revision IDs make verdicts traceable. Shared-file edits and commits are serialized to
-avoid interference, while independent reading can happen concurrently.
+1. **Stage 1 first attempts.** The first Dockerfile copied files from the wrong paths and failed the build. The reviewer rejected it, and the repaired version passed.
+2. **Stage 2 does not pass the shipped check.** The release-creation endpoint rejects the request body with a 422. The room accepted Stage 2 on the seats' own score, so the gap was missed in review. This is the largest gap in the submission.
+3. **Reviewer and coordinator stalls.** The reviewer went silent after the Stage 2 work. Band showed it as green, but the session was parked and not bound to the room. Binding it to the room fixed the connection, but the seats stayed idle after that.
+4. **Stage 3 stall.** Stage 3 was dispatched in a second room (`d6a8a5bc`), and the coordinator reported it complete. The code was never committed and no reviewer verdict was reached. Stage 3 is not in this repository.
+5. **A dispatch with extra text.** The Stage 3 dispatch was pasted together with my pre-send notes, so those notes reached the room. This is visible in the room log.
+6. **Quota errors.** Several seats hit provider `402` errors when several generated at once. Adding credits cleared them.
+7. **Stale files.** Bench scripts and scratch folders from testing were removed or left out of the repository.
 
-The reviewer audits the supplied specification beyond the partial shipped suite.
-Failures return to the responsible builder with reproducible evidence. Corrections
-receive a fresh independent verdict. A blocked stage ends with an honest outcome;
-the factory does not pause for human debugging during the scored dispatch.
+## Costs and time
 
-The tradeoff is review and coordination overhead. Practice must establish whether the
-three-seat design distributes work effectively enough; change it before the official
-run if a single builder becomes the bottleneck.
+- **Usage file:** `usage.json` is empty because all seats ran on OpenCode, which `harness usage` does not read.
+- **Band usage:** Band's usage view covers this machine's coding agents, but its totals mix in practice rooms and unattributed sessions, so they do not isolate this run. No submitted-run cost is claimed here.
+- **Time:** The submitted room `a8b5c498` ran from the first Stage 1 dispatch to the Stage 2 acceptance, with stalls in between. The Stage 3 room (`d6a8a5bc`) was open briefly before it stalled.
 
-## Evidence still required
+## How the factory catches a bad result
 
-Before submission, replace this status section with the actual roster and setup,
-effective mandates, observed failure/recovery examples, start/end times, measured
-tokens and spend by model/provider, completed stage revisions and check reports.
-Do not treat this preparation document as evidence that the factory worked.
+- The reviewer rejects work that does not match the spec and sends the fix back through the room.
+- The harness shipped check runs against each stage folder. Its failure (Stage 2 above) is the main evidence that a result was not good enough.
+- A stage is not claimed as complete until the shipped check passes.
+
+## Not included
+
+- `stage-2-*.md` notes, `verify*` folders and `evidence/` are scratch material and are not part of the submission.
+- The earlier practice repositories (`result-factory`) and the rejected Stage 3 attempt (`old-stage-3-attempt`) are kept outside this repository.
